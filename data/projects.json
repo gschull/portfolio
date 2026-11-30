@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T09:32:21.313Z",
+  "updatedAt": "2026-11-30T18:03:37.932Z",
   "projects": [
     {
       "name": "ai-diff-guard",
@@ -1983,6 +1983,59 @@
         "Embedded systems",
         "Build automation",
         "Testing"
+      ],
+      "owner": "stl-dev-ops",
+      "visibility": "private-summary",
+      "reviewedAt": "2026-10-07T23:26:12.971Z",
+      "featured": false,
+      "note": "Contribution verified automatically. Repository details are withheld."
+    },
+    {
+      "id": "automatic-8430ad84b9a812c22e0076f36b55ade1",
+      "source": "organization",
+      "name": "Directory account lifecycle tooling",
+      "category": "Systems automation",
+      "description": "A procedure-guided tool supports account discovery and controlled account deactivation with verification and documented safeguards.",
+      "tags": [
+        "PowerShell",
+        "Directory services",
+        "Automation",
+        "Testing"
+      ],
+      "owner": "stl-dev-ops",
+      "visibility": "private-summary",
+      "reviewedAt": "2026-10-07T23:26:12.971Z",
+      "featured": false,
+      "note": "Contribution verified automatically. Repository details are withheld."
+    },
+    {
+      "id": "automatic-8bf5c45a1d8154bb16fc0b51814727df",
+      "source": "organization",
+      "name": "Product specification evidence prototype",
+      "category": "Engineering tools",
+      "description": "An early prototype explores how to compare product requirements with documented specification evidence and identify unresolved questions.",
+      "tags": [
+        "Requirements analysis",
+        "Data validation",
+        "Prototyping"
+      ],
+      "owner": "stl-dev-ops",
+      "visibility": "private-summary",
+      "reviewedAt": "2026-10-07T23:26:12.971Z",
+      "featured": false,
+      "note": "Contribution verified automatically. Repository details are withheld."
+    },
+    {
+      "id": "automatic-c776817f9cc9aa7a6b5bc1ca7698796b",
+      "source": "organization",
+      "name": "System recovery readiness evidence checks",
+      "category": "Systems automation",
+      "description": "Read-only checks and operator guidance collect system and backup evidence for review; recovery readiness still requires independent verification.",
+      "tags": [
+        "PowerShell",
+        "Monitoring",
+        "Backup verification",
+        "Documentation"
       ],
       "owner": "stl-dev-ops",
       "visibility": "private-summary",
