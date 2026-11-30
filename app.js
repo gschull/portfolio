@@ -31,7 +31,9 @@ function render() {
     }
     const link = fragment.querySelector(".project-link");
     if (project.visibility === "private-summary") {
-      fragment.querySelector(".project-date").textContent = `Reviewed ${dateFormatter.format(new Date(project.reviewedAt))}`;
+      if (!project.id.startsWith("automatic-")) {
+        fragment.querySelector(".project-date").textContent = `Reviewed ${dateFormatter.format(new Date(project.reviewedAt))}`;
+      }
       const label = document.createElement("span");
       label.className = "private-label";
       label.textContent = "Private work";
@@ -56,7 +58,7 @@ async function initialize() {
     if (!Array.isArray(snapshot.projects)) throw new Error("Repository snapshot has an invalid format.");
     projects = snapshot.projects;
     const privateCount = projects.filter(project => project.visibility === "private-summary").length;
-    document.querySelector("#portfolio-stats").textContent = `${projects.length} contributed projects / ${projects.length - privateCount} public-source projects / ${privateCount} reviewed private-work summaries`;
+    document.querySelector("#portfolio-stats").textContent = `${projects.length} contributed projects / ${projects.length - privateCount} public-source projects / ${privateCount} private-work summaries`;
     for (const name of [...new Set(projects.map(project => project.category))].sort()) {
       const option = document.createElement("option");
       option.value = name;
