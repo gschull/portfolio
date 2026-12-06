@@ -78,6 +78,8 @@ async function initialize(){
    "expired-callback":()=>{challengeToken="";},
    "error-callback":()=>{challengeToken="";verificationFailed=true;status.dataset.state="verification-error";status.textContent="Verification unavailable. Please use the email link below.";}
   });
+  const contactFormLink=document.querySelector("#contact-form-link");
+  if(contactFormLink)contactFormLink.hidden=false;
  }catch{
   shell.hidden=true;
   if(assessmentCta)assessmentCta.href="mailto:glschull@gmail.com?subject=Project%20assessment%20inquiry";
