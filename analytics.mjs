@@ -1,7 +1,7 @@
 // Google Analytics is loaded only after an affirmative choice. Never send form fields.
 const ID = "G-BX6KZWWSPL";
 const KEY = "portfolio-analytics-choice";
-const ALLOWED = new Set(["assessment_click", "diagnostic_click", "email_click", "form_start", "inquiry_attempt", "generate_lead", "inquiry_error"]);
+const ALLOWED = new Set(["assessment_click", "diagnostic_click", "contact_form_click", "email_click", "form_start", "inquiry_attempt", "generate_lead", "inquiry_error"]);
 // Only campaign values from the reviewed launch manifest are sent to Google.
 const CAMPAIGNS = {
   utm_source:new Set(["facebook","gmb","instagram","linkedin","pinterest","tiktok","youtube"]),
@@ -65,6 +65,7 @@ export function setup(win, doc) {
     const link=e.target.closest?.("a"); if(!link) return;
     if(link.id === "assessment-cta") emit("assessment_click");
     if(link.id === "diagnostic-cta") emit("diagnostic_click");
+    if(link.id === "contact-form-link") emit("contact_form_click");
     if((link.getAttribute("href")||"").startsWith("mailto:")) emit("email_click");
   });
   doc.querySelector("#lead-form")?.addEventListener("focusin",()=>{if(active&&!started){started=true;emit("form_start");}});

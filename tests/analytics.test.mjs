@@ -13,11 +13,15 @@ test("analytics waits for consent, emits only allowed events, and strips URL det
   setup(win,doc); assert.equal(scripts.length,0); assert.equal(nodes["#analytics-consent"].hidden,false);
   nodes["#lead-form"].handlers.focusin();
   handlers["portfolio-analytics"]({detail:"generate_lead"}); assert.equal(win.dataLayer,undefined);
+  const formLink={id:"contact-form-link",getAttribute:()=>"#project-inquiry"};
+  handlers.click({target:{closest:()=>formLink}}); assert.equal(win.dataLayer,undefined);
   nodes["#analytics-accept"].handlers.click(); assert.equal(scripts.length,1);
+  handlers.click({target:{closest:()=>formLink}});
   nodes["#lead-form"].handlers.focusin(); nodes["#lead-form"].handlers.focusin();
   handlers["portfolio-analytics"]({detail:"generate_lead"}); handlers["portfolio-analytics"]({detail:"arbitrary private text"});
   const calls=win.dataLayer.map(x=>Array.from(x));
   assert.equal(calls.filter(x=>x[1]==="form_start").length,1);
+  assert.equal(calls.filter(x=>x[1]==="contact_form_click").length,1);
   assert.equal(calls.filter(x=>x[1]==="generate_lead").length,1);
   assert.ok(!JSON.stringify(calls).includes("secret")); assert.ok(!JSON.stringify(calls).includes("arbitrary private text"));
   assert.equal(calls.find(x=>x[1]==="page_view")[2].page_referrer,"https://example.com/");
